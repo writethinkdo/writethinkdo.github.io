@@ -63,36 +63,47 @@ document.addEventListener('DOMContentLoaded', function () {
   const diagnosticData = {
     negotiations: {
       title: 'Commercial & Supplier Negotiations',
-      text: 'For organizations preparing for high-stakes vendor renewals, unbalanced supplier pricing, partner disputes, or major enterprise contracts.',
+      text: 'For organizations facing high-stakes vendor procurements or renewals, unbalanced supplier pricing, commercial disputes, partnership issues, or pursuing major enterprise contracts. We have advised across procurement categories including: technology hardware, software and services (incl. cybersecurity, application development and maintenance); civil infrastructure; telecommunications; food services; cash collection; equipment maintenance; medical equipment, supplies and services; build-transfer-operation; payment processing / merchant services; finance and business process outsourcing; contact centre and customer service outsourcing, etc.',
       checklist: [
         'Harvard Program on Negotiation (PON) methodology & walk-away option analysis',
-        'Direct table negotiations or strategic behind-the-scenes scenario modeling',
+        'Direct table negotiations or strategic behind-the-scenes advice and support',
         'Clear term sheet redlining & contract risk protection',
-        'Targeted 15%–35% direct cost reduction and commercial value gains'
+        'Targeted 15%–30% direct cost reduction and commercial value gains'
       ],
       selectValue: 'negotiations'
     },
     facilitation: {
       title: 'Executive & Board Facilitation',
-      text: 'For executive leadership teams, cross-functional groups, and boards navigating tough strategic choices, competing priorities, or complex policy decisions.',
+      text: 'For leadership teams, boards, and multi-stakeholder groups across government, para-public, not-for-profit, and private sectors working to resolve complex issues and build a shared vision.',
       checklist: [
-        'Independent, objective facilitation to align competing viewpoints',
-        'Proven consensus-building frameworks for contentious decisions',
-        'Focused boardroom alignment and executive decision sessions',
-        'Replacing months of circular debate with clear, decisive action'
+        'Management and board-level facilitation informed by operational experience',
+        'Asking good questions to uncover underlying issues and align priorities',
+        'Navigating multi-stakeholder dynamics to build a working consensus',
+        'Turning complex policy and strategic debates into practical action plans'
       ],
       selectValue: 'facilitation'
     },
     procurement: {
       title: 'Strategic Procurement & Sourcing',
-      text: 'For public agencies and enterprise organizations running major competitive bids, seeking to prevent vendor lock-in, and ensuring compliance.',
+      text: 'Bringing deep business knowledge alongside procurement process expertise across financial services, technology, telecommunications, energy, life sciences, transportation, and public sector organizations — covering the full sourcing lifecycle from make-vs-buy to vendor governance.',
       checklist: [
-        'Transparent public sector procurement and audit-ready governance',
-        'Clear, defensible competitive bidding (RFP, RFQ, RFI, and Negotiated RFP)',
-        'Total Cost of Ownership (TCO) and should-cost pricing models',
-        'Post-award vendor oversight and clear performance agreements'
+        'End-to-end sourcing lifecycle: vehicle selection (RFP, RFS, RFQ, RFI) and clear requirements',
+        'Private sector outsourcing, vendor management, and commercial reasonableness of contract terms',
+        'Total Cost of Ownership (TCO), Value for Money (VfM), and global better-practice benchmarking',
+        'Training evaluators and contract management staff, plus vendor governance templates and tools'
       ],
       selectValue: 'procurement'
+    },
+    sales: {
+      title: 'Sales and Marketing Support',
+      text: 'Evidence-based persuasion for complex RFP responses, enterprise pitches, and client presentations — built on confidence, clarity, and authenticity. We lead multi-vendor proposal teams and coach executives across infrastructure, healthcare, technology, business process, and real estate opportunities.',
+      checklist: [
+        'Interpreting RFx requirements, leading multi-vendor teams, and coordinating RFP responses',
+        'Creating and editing proposals and presentations with logical structure and clear writing',
+        'Oral presentation coaching and deliberate practice in a controlled, safe environment',
+        'Ongoing coaching for client meetings, management reviews, and board presentations'
+      ],
+      selectValue: 'sales-proposals'
     }
   };
 
@@ -129,7 +140,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (diagCtaBtn) {
       diagCtaBtn.setAttribute('data-target-area', data.selectValue);
-      diagCtaBtn.textContent = 'Discuss This Mandate';
+      diagCtaBtn.textContent = 'Discuss Your Needs';
     }
   }
 
