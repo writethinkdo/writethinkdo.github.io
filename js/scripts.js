@@ -25,10 +25,32 @@ document.addEventListener('DOMContentLoaded', function () {
     return atob('cmZ4QHd0ZC50bw==');
   }
 
+  // 0. Dual-Theme Toggle (Light Default + Dark Toggle)
+  const themeToggle = document.getElementById('theme-toggle');
+  function syncThemeButtonLabel() {
+    if (!themeToggle) return;
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    themeToggle.setAttribute('aria-label', isDark ? 'Switch to light theme' : 'Switch to dark theme');
+  }
+  syncThemeButtonLabel();
+
+  if (themeToggle) {
+    themeToggle.addEventListener('click', function () {
+      const current = document.documentElement.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try {
+        localStorage.setItem('wtd-theme', next);
+      } catch (e) {}
+      syncThemeButtonLabel();
+    });
+  }
+
   // 1. Header scroll state
   const header = document.getElementById('site-header');
   function handleHeaderScroll() {
-    if (window.scrollY > 20) {
+    if (!header) return;
+    if (window.scrollY > 16) {
       header.classList.add('scrolled');
     } else {
       header.classList.remove('scrolled');
@@ -356,4 +378,34 @@ document.addEventListener('DOMContentLoaded', function () {
       }
     });
   });
+
+  // 8. Scroll-Triggered Blur-Translate Reveals (Respects Reduced Motion)
+  const revealEls = document.querySelectorAll('.reveal');
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReducedMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function (el) {
+      el.classList.add('is-visible');
+    });
+  } else {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+    );
+    revealEls.forEach(function (el) {
+      observer.observe(el);
+    });
+  }
+
+  // 9. Dynamic copyright year
+  const yearEl = document.getElementById('year');
+  if (yearEl) {
+    yearEl.textContent = String(new Date().getFullYear());
+  }
 });
