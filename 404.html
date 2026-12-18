@@ -18,7 +18,11 @@
   <link rel="canonical" href="https://wtd.to/404.html">
   <meta name="theme-color" content="#f4f8fc" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#070c18" media="(prefers-color-scheme: dark)">
-  <link rel="icon" type="image/png" href="images/wtd_white_100.png">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="images/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -57,6 +61,11 @@
       height: 2px;
       background: var(--brand-gradient-h);
     }
+    .error-brand-link {
+      display: inline-block;
+      margin-bottom: 1.75rem;
+      border-radius: 1.15rem;
+    }
     .error-code {
       font-size: 4.75rem;
       font-weight: 700;
@@ -91,9 +100,11 @@
 </head>
 <body class="error-wrapper">
   <div class="error-card">
-    <a href="/" aria-label="WTD Homepage" style="display: inline-block; margin-bottom: 1.75rem;">
-      <img src="images/wtd_240.png" alt="Write.Think.Do. Logo" class="logo-light-only" width="126" height="49" style="margin: 0 auto;">
-      <img src="images/wtd_white_100.png" alt="Write.Think.Do. Logo" class="logo-dark-only" width="126" height="49" style="margin: 0 auto;">
+    <a href="/" class="error-brand-link" aria-label="Write.Think.Do. (WTD) Homepage">
+      <picture class="brand-avatar-frame brand-avatar-hero">
+        <source srcset="images/wtd_avatar-256.webp 1x, images/wtd_avatar-512.webp 2x" type="image/webp">
+        <img src="images/wtd_avatar-256.jpg" srcset="images/wtd_avatar-256.jpg 1x, images/wtd_avatar-512.jpg 2x" alt="Write.Think.Do. (WTD) Emblem" width="104" height="104" fetchpriority="high" decoding="async">
+      </picture>
     </a>
     <div class="error-code">404</div>
     <h1 class="error-title">Page Not Found</h1>
